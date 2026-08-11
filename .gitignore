@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local runtime data: rides, generated maps, exports
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Build artifacts (Flet/Flutter/Gradle/PyInstaller)
+build/
+dist/
+mobile/build/
+.dart_tool/
+.flutter-plugins*
+.gradle/
+*.apk
+*.aab
+*.spec
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
