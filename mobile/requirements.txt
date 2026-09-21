@@ -1,0 +1,6 @@
+flet>=0.86.0
+flet-geolocator>=0.3.0
+matplotlib>=3.8.0
+numpy>=1.26.0
+gpxpy>=1.6.2
+folium>=0.15.0

@@ -1,0 +1,17 @@
+[project]
+name = "trekker"
+version = "1.0.0"
+description = "Автономный велокомпьютер: десктоп (PyQt5) + мобильный (Flet)"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==0.86.5",
+    "flet-geolocator==0.86.5",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "gpxpy>=1.6.2",
+    "folium>=0.15.0",
+]
+
+[tool.flet.android.gradle_properties]
+"kotlin.incremental" = "false"
+"kotlin.compiler.execution.strategy" = "in-process"

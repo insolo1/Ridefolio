@@ -1,0 +1,13 @@
+[project]
+name = "trekker-mobile"
+version = "1.0.0"
+description = "Автономный велокомпьютер (Flet): GPS-треки, аналитика, экспорт GPX"
+requires-python = ">=3.10"
+dependencies = [
+    "flet==0.86.5",
+    "flet-geolocator==0.86.5",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+    "gpxpy>=1.6.2",
+    "folium>=0.15.0",
+]
