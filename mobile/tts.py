@@ -31,7 +31,11 @@ class Announcer:
     def __init__(self, page: Optional[ft.Page] = None) -> None:
         self._svc: Optional[Tts] = None
         self.last_text = ""
-        if page is not None and os.environ.get("TREKER_AUTOTEST") != "1":
+        if (
+            page is not None
+            and os.environ.get("RIDEFOLIO_AUTOTEST") != "1"
+            and os.environ.get("TREKER_AUTOTEST") != "1"
+        ):
             try:
                 self._svc = Tts()
                 page.services.append(self._svc)

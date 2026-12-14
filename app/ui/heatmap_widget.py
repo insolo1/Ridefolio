@@ -262,6 +262,6 @@ class HeatmapWidget(QWidget):
 
     def _show_error(self, text: str) -> None:
         if self.isVisible():
-            QMessageBox.warning(self, "Trekker", text)
+            QMessageBox.warning(self, "Ridefolio", text)
         else:
             print(text)

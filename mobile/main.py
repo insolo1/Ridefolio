@@ -1,4 +1,4 @@
-"""Trekker Mobile — автономный велокомпьютер (Flet, OLED dark theme).
+"""Ridefolio Mobile — автономный велокомпьютер (Flet, OLED dark theme).
 
 Экран «На руле»: огромная скорость, дистанция, набор высоты, moving time,
 быстрейший километр, свободный ход, детектор подъёмов, мигающий индикатор
@@ -254,7 +254,7 @@ def follow_camera(
     return (c_lat - half_h, c_lat + half_h, c_lon - half_w, c_lon + half_w)
 
 
-class TrekerApp:
+class RidefolioApp:
     def __init__(self, page: ft.Page, data_dir: Path) -> None:
         self.page = page
         self.data_dir = data_dir
@@ -322,7 +322,7 @@ class TrekerApp:
 
     async def setup(self) -> None:
         page = self.page
-        page.title = "Trekker"
+        page.title = "Ridefolio"
         mobile.compat.fix_matplotlib()  # Android: mpl-data из zip → реальная папка
         page.on_error = self._on_error
         page.theme_mode = ft.ThemeMode.DARK
@@ -365,7 +365,7 @@ class TrekerApp:
         if self.gps.available:
             page.run_task(self._init_permission)
         page.run_task(self._loop)
-        if os.environ.get("TREKER_AUTOTEST"):
+        if os.environ.get("RIDEFOLIO_AUTOTEST") or os.environ.get("TREKER_AUTOTEST"):
             page.run_task(self._autotest)
 
     GHOST_COLORS = ("#FF9F0A", "#FF6B6B", "#4DA3FF", "#C678DD", "#FFD60A")
@@ -466,7 +466,9 @@ class TrekerApp:
                 self.route_view.visible = False
                 self.page.update()
         print("AUTOTEST OK", flush=True)
-        marker = os.environ.get("TREKER_AUTOTEST_MARKER")
+        marker = os.environ.get("RIDEFOLIO_AUTOTEST_MARKER") or os.environ.get(
+            "TREKER_AUTOTEST_MARKER"
+        )
         if marker:
             Path(marker).write_text("OK", encoding="utf-8")
 
@@ -2866,7 +2868,7 @@ class TrekerApp:
         report = self.session.build_report()
         self._last_ride = ride
         self._last_report = report
-        base = Path(ride.started_at.strftime("trekker_%Y%m%d_%H%M%S") if ride.started_at else "trekker_ride")
+        base = Path(ride.started_at.strftime("ridefolio_%Y%m%d_%H%M%S") if ride.started_at else "ridefolio_ride")
         self._last_base = base.name
         self._export_files()
 
@@ -3520,7 +3522,7 @@ class TrekerApp:
         try:
             await self.share.share_files(
                 [ft.ShareFile.from_path(str(p), name=p.name) for p in paths],
-                title="Trekker: тренировка",
+                title="Ridefolio: тренировка",
                 text=f"Трек: {self._last_base}",
             )
         except Exception as ex:
@@ -4123,7 +4125,13 @@ class TrekerApp:
 
 async def main(page: ft.Page) -> None:
     support = await StoragePaths().get_application_support_directory()
-    data_dir = Path(support) / "treker"
+    data_dir = Path(support) / "ridefolio"
+    legacy_dir = Path(support) / "treker"
+    if not data_dir.exists() and legacy_dir.exists():
+        try:
+            legacy_dir.rename(data_dir)
+        except OSError:
+            pass
     data_dir.mkdir(parents=True, exist_ok=True)
 
     cfg.DATA_DIR = data_dir
@@ -4136,7 +4144,7 @@ async def main(page: ft.Page) -> None:
 
     db.RideDatabase.init()
 
-    app = TrekerApp(page, data_dir)
+    app = RidefolioApp(page, data_dir)
     await app.setup()
 
 

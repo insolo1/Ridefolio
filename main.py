@@ -14,7 +14,7 @@ def main() -> int:
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
     QApplication.setAttribute(Qt.AA_ShareOpenGLContexts, True)
     app = QApplication(sys.argv)
-    app.setApplicationName("Trekker")
+    app.setApplicationName("Ridefolio")
     app.setOrganizationName("DIY")
     apply_theme(app)
     apply_matplotlib_style()

@@ -21,7 +21,7 @@ OVERPASS_MIRRORS = (
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
 )
-USER_AGENT = "Trekker/1.0 (offline bike computer)"
+USER_AGENT = "Ridefolio/1.0 (offline bike computer)"
 
 
 @dataclass

@@ -1,7 +1,7 @@
 [project]
 name = "trekker"
 version = "1.0.0"
-description = "Автономный велокомпьютер: десктоп (PyQt5) + мобильный (Flet)"
+description = "Ridefolio — автономный велокомпьютер: десктоп (PyQt5) + мобильный (Flet)"
 requires-python = ">=3.10"
 dependencies = [
     "flet==0.86.5",

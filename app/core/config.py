@@ -1,6 +1,6 @@
 from pathlib import Path
 
-APP_NAME = "Trekker"
+APP_NAME = "Ridefolio"
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BASE_DIR / "data"

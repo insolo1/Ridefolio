@@ -12,7 +12,7 @@ if str(ROOT) not in sys.path:
 
 import app.core.config as cfg
 
-tmp = Path(tempfile.mkdtemp(prefix="treker_mobile_smoke_"))
+tmp = Path(tempfile.mkdtemp(prefix="ridefolio_mobile_smoke_"))
 cfg.DATA_DIR = tmp
 cfg.DB_PATH = tmp / "rides.db"
 
@@ -548,9 +548,9 @@ print("map objects OSM: ok")
 # 15) карта: панорама и зум камеры (чистая математика, без окна)
 import types as _types
 
-from mobile.main import TrekerApp as _TrekerApp
+from mobile.main import RidefolioApp as _RidefolioApp
 
-_app = _TrekerApp.__new__(_TrekerApp)
+_app = _RidefolioApp.__new__(_RidefolioApp)
 _app.page = _types.SimpleNamespace(width=400.0, height=800.0)
 _app._map_rendering = False
 _app._map_dirty = False

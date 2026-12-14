@@ -1,4 +1,4 @@
-# Trekker Mobile (Android / iOS)
+# Ridefolio Mobile (Android / iOS)
 
 Локальный велокомпьютер на **Flet**: GPS-треки, продвинутая математика на лету,
 графики и экспорт GPX/JSON — полностью офлайн, без серверов.
@@ -84,8 +84,8 @@
 графики → карта, маркер `OK`):
 
 ```powershell
-$env:TREKER_AUTOTEST = "1"
-$env:TREKER_AUTOTEST_MARKER = "C:\temp\marker.txt"
+$env:RIDEFOLIO_AUTOTEST = "1"
+$env:RIDEFOLIO_AUTOTEST_MARKER = "C:\temp\marker.txt"
 .venv\Scripts\flet run mobile\main.py
 ```
 
@@ -129,6 +129,10 @@ Flet генерирует `AndroidManifest.xml` сам — права перед
   --android-permissions android.permission.WAKE_LOCK=true
 ```
 
+> Имя Android-пакета и APK пока `trekker-mobile` — это технический
+> идентификатор, оставленный для совместимости с уже установленным
+> приложением. Отображаемое имя — **Ridefolio**.
+
 Примечания:
 
 - `--no-rich-output` обязателен: без него rich-вывод падает с
@@ -167,14 +171,14 @@ Flet генерирует `AndroidManifest.xml` сам — права перед
 |---|---|
 | `ACCESS_BACKGROUND_LOCATION` | запись трека при свёрнутом приложении / выключенном экране |
 | `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_LOCATION` | Android 8+/14+: foreground service с типом `location` (без него система убьёт процесс) |
-| `POST_NOTIFICATIONS` | Android 13+: показать постоянное уведомление «Trekker записывает трек» |
+| `POST_NOTIFICATIONS` | Android 13+: показать постоянное уведомление «Ridefolio записывает трек» |
 | `WAKE_LOCK` | держать процесс активным при погашенном экране (используется сервисом геолокации) |
 
 Пользовательские шаги на телефоне:
 1. При первом запуске разрешить геолокацию — **«Разрешить всегда»**
    (без этого фоновый режим недоступен).
-2. Уведомления — разрешить (видно «Trekker записывает трек»).
-3. В настройках батареи исключить Trekker из оптимизации (необязательно,
+2. Уведомления — разрешить (видно «Ridefolio записывает трек»).
+3. В настройках батареи исключить Ridefolio из оптимизации (необязательно,
    но надёжнее).
 
 Готовый APK: `mobile\build\trekker-mobile-<abi>.apk` (arm64-v8a /
@@ -187,9 +191,9 @@ armeabi-v7a / x86_64 — выбирайте по телефону).
 
 ```xml
 <key>NSLocationWhenInUseUsageDescription</key>
-<string>Trekker использует геолокацию для записи трека</string>
+<string>Ridefolio использует геолокацию для записи трека</string>
 <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string>Trekker продолжает записывать трек в фоне</string>
+<string>Ridefolio продолжает записывать трек в фоне</string>
 <key>UIBackgroundModes</key>
 <array>
     <string>location</string>

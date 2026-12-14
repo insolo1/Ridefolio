@@ -18,7 +18,7 @@ from app.core.ride import Ride
 from mobile.theme import CHART_AXIS, CHART_BG, CHART_GRID, COLORS
 
 SPEED_CMAP = LinearSegmentedColormap.from_list(
-    "trekker_speed", ["#C6FF3D", "#FFD60A", "#FF9F0A", "#FF453A"]
+    "ridefolio_speed", ["#C6FF3D", "#FFD60A", "#FF9F0A", "#FF453A"]
 )
 
 CHART_MAX_POINTS = 1500

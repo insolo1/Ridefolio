@@ -8,7 +8,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ.setdefault(
     "QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu --no-sandbox --disable-software-rasterizer"
 )
-TEMP = Path(tempfile.mkdtemp(prefix="treker_smoke_"))
+TEMP = Path(tempfile.mkdtemp(prefix="ridefolio_smoke_"))
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 

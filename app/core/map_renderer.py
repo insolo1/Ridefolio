@@ -23,7 +23,7 @@ from app.core.map_labels import draw_place_labels
 MAP_PREVIEW_PATH = DATA_DIR / "map_preview.png"
 
 HEAT_CMAP = LinearSegmentedColormap.from_list(
-    "treker_heat", ["#1f6feb", "#ff2d55", "#ffd33d"]
+    "ridefolio_heat", ["#1f6feb", "#ff2d55", "#ffd33d"]
 )
 
 MAX_TRACK_POINTS = 1500

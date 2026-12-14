@@ -15,7 +15,7 @@ from app.core.ride import Ride
 
 GPX_HEADER = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<gpx version="1.1" creator="Trekker" '
+    '<gpx version="1.1" creator="Ridefolio" '
     'xmlns="http://www.topografix.com/GPX/1/1" '
     'xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" '
     'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
@@ -38,7 +38,7 @@ def _fmt_ts(ts: datetime) -> str:
 def write_gpx(ride: Ride, out_path: Path | str) -> Path:
     """Write the track as GPX 1.1. Returns the output path."""
     out = Path(out_path)
-    name = escape(ride.name or "Trekker ride")
+    name = escape(ride.name or "Ridefolio ride")
     start = ride.started_at or (ride.points[0].ts if ride.points else None)
 
     with out.open("w", encoding="utf-8") as f:
@@ -88,7 +88,7 @@ def export_ride(
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if not base_name:
-        base_name = datetime.now().strftime("trekker_%Y%m%d_%H%M%S")
+        base_name = datetime.now().strftime("ridefolio_%Y%m%d_%H%M%S")
     gpx = write_gpx(ride, out / f"{base_name}.gpx")
     jsn = write_json_report(report, out / f"{base_name}.json")
     return [gpx, jsn]

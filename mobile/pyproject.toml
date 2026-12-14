@@ -1,7 +1,7 @@
 [project]
 name = "trekker-mobile"
 version = "1.0.0"
-description = "Автономный велокомпьютер (Flet): GPS-треки, аналитика, экспорт GPX"
+description = "Ridefolio Mobile — автономный велокомпьютер (Flet): GPS-треки, аналитика, экспорт GPX"
 requires-python = ">=3.10"
 dependencies = [
     "flet==0.86.5",

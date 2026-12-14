@@ -25,7 +25,7 @@ TILE_PROVIDERS = (
     "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png",
     "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
 )
-USER_AGENT = "Trekker/1.0 (bike computer; offline navigation)"
+USER_AGENT = "Ridefolio/1.0 (bike computer; offline navigation)"
 MAX_TILES = 40
 
 

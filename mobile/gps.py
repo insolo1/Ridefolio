@@ -9,7 +9,7 @@ Two operating modes:
   * polling - legacy `get_current_position()` fallback (desktop, tests).
 
 
-  cd K:\DIY\treker
+  cd K:\DIY\Egor_project\treker
 .\.venv\Scripts\flet run mobile\main.py
 """
 from __future__ import annotations
@@ -54,9 +54,9 @@ class GpsProvider:
             interval_duration=ft.Duration(milliseconds=1000),
             use_msl_altitude=True,
             foreground_notification_config=ftg.ForegroundNotificationConfiguration(
-                notification_title="Trekker записывает трек",
+                notification_title="Ridefolio записывает трек",
                 notification_text="Фоновый GPS активен, экран можно выключить",
-                notification_channel_name="Trekker GPS",
+                notification_channel_name="Ridefolio GPS",
                 notification_enable_wake_lock=True,
                 notification_set_ongoing=True,
             ),
